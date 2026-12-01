@@ -1,0 +1,10 @@
+body {
+    margin: 0px 0px;
+    padding: 0px 0px;
+    box-sizing: border-box;
+    background-image: url(https://www.mmu.edu.my/wp-content/uploads/2022/12/1280_720_2.jpeg);
+    background-repeat: no-repeat;       /* Don't repeat */
+    background-size: cover;         /* Fill screen */
+    background-position: center;        /* Center image */
+    height: 100vh;      
+}
