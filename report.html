@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,8 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
   <nav>
@@ -22,94 +25,211 @@
   </nav>
 
   <main id="report">
+
     <header>
       <h1>Report an Item</h1>
       <p>Tell us what happened. We’ll add your report to the board so the right person can match it.</p>
     </header>
 
     <div class="grid">
-      <section class="tag" id="tag" aria-labelledby="formTitle">
+
+      <section class="tag" id="tag" aria-label="Report an item">
+
+        <!-- Lost  -->
+        <input type="radio" name="reportType" id="bLost" checked>
+        <input type="radio" name="reportType" id="bFound">
+
         <div class="tag-head">
           <div class="seg" role="group" aria-label="Report type">
-            <button type="button" id="bLost" aria-pressed="true">I lost an item</button>
-            <button type="button" id="bFound" aria-pressed="false">I found an item</button>
+            <label for="bLost">I lost an item</label>
+            <label for="bFound">I found an item</label>
           </div>
+        </div>
+
+        <!-- LOST FORM -->
+        <form id="f" class="lost-form" method="POST" enctype="multipart/form-data">
+
           <h2 id="formTitle">Describe the item you lost</h2>
-        </div>
 
-        <form id="f" novalidate>
+          <input type="hidden" name="report_type" value="lost">
+
+          <div>
+            <label for="name">Item name</label>
+            <input type="text" id="name" name="item_name"
+              maxlength="60"
+              placeholder="e.g. Black wallet, AirPods case" required>
+            <div class="error" data-for="name"></div>
+          </div>
+
+          <div class="row">
             <div>
-                <label for="name">Item name</label>
-                <input id="name"
-                maxlength='60'
-                placeholder="e.g. Black wallet, AirPods case" required>
-                <div class="error" data-for="name"></div>
+              <label for="categories">Category</label>
+              <select id="categories" name="category" required>
+                <option value="">Choose one</option>
+                <option>Wallet &amp; cards</option>
+                <option>Phone &amp; electronics</option>
+                <option>Keys</option>
+                <option>Bag &amp; luggage</option>
+                <option>Clothing &amp; accessories</option>
+                <option>Documents &amp; ID</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="error" data-for="categories"></div>
+          </div>
+
+          <div>
+            <label for="date" id="lostdt">Date lost</label>
+            <input type="date" id="date" name="date" required>
+            <div class="error" data-for="date"></div>
+          </div>
+
+          <div>
+            <label for="loc" id="loc-lo">Where did you lose it?</label>
+            <input type="text" id="loc" name="location"
+              maxlength="80"
+              placeholder="e.g. FCI, CNMX0001" required>
+            <div class="error" data-for="loc"></div>
+          </div>
+
+          <div>
+            <label for="desc">Description
+              <span class="opt">(colour, brand, marks)</span>
+            </label>
+            <textarea id="desc" name="description" maxlength="400"
+              placeholder="Anything that helps someone recognise it. Keep private details, like ID numbers, out of this box."></textarea>
+          </div>
+
+          <div>
+            <span class="lbl">Photo <span class="opt">(optional)</span></span>
+            <label class="drop" id="drop" style="margin:0;font-weight:400">
+              <input type="file" id="photo" name="photo" accept="image/*">
+              <img id="prev" alt="Selected photo preview">
+              <span id="dropTxt">Choose a photo</span>
+            </label>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="stdid">Your student id</label>
+              <input type="text" id="stdid" name="studentid" maxlength="50" required>
             </div>
 
-            <div class="row">
-                <div>
-                    <label for="categories">Category</label>
-                    <select id="categories" required>
-                        <option value="">Choose one</option>
-                         <option value="">Choose one</option>
-              <option>Wallet &amp; cards</option><option>Phone &amp; electronics</option>
-              <option>Keys</option><option>Bag &amp; luggage</option>
-              <option>Clothing &amp; accessories</option><option>Documents &amp; ID</option>
-              <option>Other</option>
-                    </select>
-                </div>
-                 <div class="error" data-for="categories"></div>
-            </div>
             <div>
-                <label for="date" id="lostdt">Date lost</label>
-                <input id="date"type="date" required>
-                <div class="error" data-for="date"></div>
-                
+              <label for="who">Your Name</label>
+              <input type="text" id="who" name="name"
+                maxlength="50" autocomplete="name" required>
+              <div class="error" data-for="who"></div>
             </div>
 
             <div>
-                <label for="loc"id="loc-lo">Where did you lose it?</label><!--loc=location/loc-lo=location lost-->
-                <input id="loc" maxlength="80"placeholder="ex:FCI,CNMX0001" required >
-                  <div class="error" data-for="loc"></div>
+              <label for="con">Your Contact</label>
+              <input type="text" id="con" name="contact"
+                maxlength="80" autocomplete="email"
+                placeholder="Please enter your email or phone no" required>
+              <div class="error" data-for="con"></div>
             </div>
-            
-            </div>
-            <div>
-          <label for="desc">Description <span class="opt">(colour, brand, marks)</span></label>
-          <textarea id="desc" maxlength="400" placeholder="Anything that helps someone recognise it. Keep private details, like ID numbers, out of this box."></textarea>
-        </div>
-        <div id="holdWrap" hidden>
-          <label for="hold">Where is the item now?</label>
-          <input id="hold" maxlength="80" placeholder="e.g. Handed to the security desk">
-        </div>
-         <div>
-          <span class="lbl">Photo <span class="opt">(optional)</span></span>
-          <label class="drop" id="drop" style="margin:0;font-weight:400">
-            <input type="file" id="photo" accept="image/*">
-            <img id="prev" alt="Selected photo preview">
-            <span id="dropTxt">Choose a photo</span>
-          </label>
-        </div>
-        <div class="row">
-            <div>
-                <label for="who">Your Name</label>
-                <input id="who" maxlength="50"  autocomplete="name" required>
-                <div class="error" data-for="who"></div>
-            </div>
-            <div>
-                <label for="con">Your contect</label>
-                <input id="con" maxlenght="80" autocomplete="email" placeholder="Please enter your email or phone no" required>
-                <div class="error" data-for="who"></div>
-            </div>
-            <button class="btn" type="submit" id="submit">Submit lost report</button>
-            <button class="btn" type="button" id="again">Report another item</button>
-        <div>
+          </div>
 
+          <button class="btn" type="submit" id="submit">Submit lost report</button>
+          <button class="btn" type="reset" id="again">Clear form</button>
 
-            
-          <!-- report form fields go here -->
         </form>
+
+
+        <!-- FOUND FORM -->
+        <form id="foundForm" class="found-form" method="POST" enctype="multipart/form-data">
+
+          <h2>Describe the item you found</h2>
+
+          <input type="hidden" name="report_type" value="found">
+
+          <div>
+            <label for="foundName">Item name</label>
+            <input type="text" id="foundName" name="item_name"
+              maxlength="60"
+              placeholder="e.g. Black wallet, AirPods case" required>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="foundCategory">Category</label>
+              <select id="foundCategory" name="category" required>
+                <option value="">Choose one</option>
+                <option>Wallet &amp; cards</option>
+                <option>Phone &amp; electronics</option>
+                <option>Keys</option>
+                <option>Bag &amp; luggage</option>
+                <option>Clothing &amp; accessories</option>
+                <option>Documents &amp; ID</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="foundDate">Date found</label>
+            <input type="date" id="foundDate" name="date" required>
+          </div>
+
+          <div>
+            <label for="foundLoc">Where did you find it?</label>
+            <input type="text" id="foundLoc" name="location"
+              maxlength="80"
+              placeholder="e.g. FCI, CNMX0001" required>
+          </div>
+
+          <div>
+            <label for="foundHold">Where is the item now?</label>
+            <input type="text" id="foundHold" name="holding_location"
+              maxlength="80"
+              placeholder="e.g. Handed to the security desk">
+          </div>
+
+          <div>
+            <label for="foundDesc">Description
+              <span class="opt">(colour, brand, marks)</span>
+            </label>
+            <textarea id="foundDesc" name="description" maxlength="400"
+              placeholder="Describe the item you found..."></textarea>
+          </div>
+
+          <div>
+            <span class="lbl">Photo <span class="opt">(optional)</span></span>
+            <label class="drop" for="foundPhoto" style="margin:0;font-weight:400">
+              <input type="file" id="foundPhoto" name="photo" accept="image/*">
+              <span>Choose a photo</span>
+            </label>
+          </div>
+
+          <div class="row">
+
+           <div>
+              <label for="stdid">Your student id</label>
+              <input type="text" id="stdid" name="studentid" maxlength="50" required>
+            </div>
+            
+            <div>
+              <label for="foundWho">Your Name</label>
+              <input type="text" id="foundWho" name="name"
+                maxlength="50" required>
+            </div>
+
+            <div>
+              <label for="foundCon">Your Contact</label>
+              <input type="text" id="foundCon" name="contact"
+                maxlength="80"
+                placeholder="Please enter your email or phone no" required>
+            </div>
+          </div>
+
+          <button class="btn" type="submit">Submit found report</button>
+          <button class="btn" type="reset">Clear form</button>
+
+        </form>
+
       </section>
+
     </div>
   </main>
 
