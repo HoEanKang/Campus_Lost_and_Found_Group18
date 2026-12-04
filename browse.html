@@ -8,27 +8,114 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 20px;
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 24px;
             background-color: #f4f6f8;
+            color: #243b53;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 32px;
+        }
+
+        nav .logo {
+            margin-right: auto;
+        }
+
+        nav img {
+            display: block;
+            width: 120px;
+            height: auto;
+        }
+
+        nav a:not(.logo) {
+            color: #243b53;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:not(.logo):hover {
+            color: #c9364f;
         }
 
         h1 {
             color: #243b53;
+            margin-bottom: 8px;
         }
 
-        input, select {
+        form {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background-color: white;
+            padding: 18px;
+            margin: 24px 0;
+            border-radius: 8px;
+        }
+
+        input, select, button {
+            box-sizing: border-box;
             padding: 10px;
-            margin: 8px 8px 8px 0;
             font-size: 16px;
+            border: 1px solid #cbd2d9;
+            border-radius: 5px;
+        }
+
+        input {
+            min-width: 220px;
+        }
+
+        button {
+            color: white;
+            background-color: #243b53;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #c9364f;
         }
 
         .item-card {
             background-color: white;
-            padding: 15px;
-            margin: 12px 0;
+            padding: 18px 22px;
+            margin: 14px 0;
             border-radius: 8px;
+            border: 1px solid #e1e6eb;
+        }
+
+        .item-card h3 {
+            margin-top: 0;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                margin: 20px auto;
+                padding: 0 16px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            nav .logo {
+                width: 100%;
+            }
+
+            form {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            input, select, button {
+                width: 100%;
+            }
         }
     </style>
 </head>
