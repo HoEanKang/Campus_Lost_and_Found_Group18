@@ -1,0 +1,14 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Open Mini IT Project (Lost and Found).html",
+            "file": "c:\\Users\\Kang\\OneDrive - mmu.edu.my\\Desktop\\Multimedia University\\Foundation in Computing\\Sem 3\\CSP 1123 l Mini It Project\\Lost and Found\\Mini IT Project (Lost and Found).html"
+        }
+    ]
+}
