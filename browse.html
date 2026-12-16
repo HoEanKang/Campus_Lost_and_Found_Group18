@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost and Found</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-color: #f4f6f8;
+        }
+
+        h1 {
+            color: #243b53;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 8px 8px 8px 0;
+            font-size: 16px;
+        }
+
+        .item-card {
+            background-color: white;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+<nav>
+    <a href="lost n found.html" class="logo">
+        <img src="Logo Back2U MMU_ Hilang & Ditemui.png"
+             alt="Back2U logo"
+             width="120">
+    </a>
+
+    <a href="home.html">Home</a>
+    <a href="browse.html">Browse Items</a>
+    <a href="report.html">Report Item</a>
+</nav>
+    <h1>Lost and Found</h1>
+    <p>Browse items that have been lost or found on campus.</p>
+
+    <form>
+        <label for="search">Search items:</label>
+        <input type="text" id="search" name="search"
+               placeholder="Enter an item name">
+
+        <label for="category">Category:</label>
+        <select id="category" name="category">
+            <option value="">All items</option>
+            <option value="waiting-for-claim">Item Waiting for Claim</option>
+            <option value="help-find">Help Find</option>
+        </select>
+
+        <button type="button">Search</button>
+    </form>
+
+    <h2>Items</h2>
+
+    <div class="item-card">
+        <h3>Black Wallet</h3>
+        <p>Description: A small black wallet with a card holder.</p>
+        <p>Status: Found</p>
+        <p>Category: Item Waiting for Claim</p>
+        <p>Location: Library</p>
+        <p>Date reported: Sample date</p>
+    </div>
+
+    <div class="item-card">
+        <h3>Blue Water Bottle</h3>
+        <p>Description: A blue water bottle left behind on campus.</p>
+        <p>Status: Lost</p>
+        <p>Category: Help Find</p>
+        <p>Location: Cafeteria</p>
+        <p>Date reported: Sample date</p>
+    </div>
+</body>
+</html>
