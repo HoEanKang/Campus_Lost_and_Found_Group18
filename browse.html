@@ -6,92 +6,73 @@
     <title>Lost and Found</title>
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 0 24px;
-            background-color: #f4f6f8;
-            color: #243b53;
-        }
+       html {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.58)),
+        url("Image%20and%20Videos/MMU%20Background.jpeg");
+    background-size: cover;
+    background-position: center;
+}
 
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            margin-bottom: 32px;
-        }
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 24px;
+    color: #123363;
+}
 
-        nav .logo {
-            margin-right: auto;
-        }
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
 
-        nav img {
-            display: block;
-            width: 120px;
-            height: auto;
-        }
+nav .logo {
+    margin-right: auto;
+}
 
-        nav a:not(.logo) {
-            color: #243b53;
-            text-decoration: none;
-            font-weight: bold;
-        }
+nav img {
+    width: 120px;
+}
 
-        nav a:not(.logo):hover {
-            color: #c9364f;
-        }
+nav a {
+    color: #243b53;
+    text-decoration: none;
+    font-weight: bold;
+}
 
-        h1 {
-            color: #243b53;
-            margin-bottom: 8px;
-        }
+h1 {
+    color: #243b53;
+}
 
-        form {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            background-color: white;
-            padding: 18px;
-            margin: 24px 0;
-            border-radius: 8px;
-        }
+form {
+    background-color: white;
+    padding: 18px;
+    margin: 24px 0;
+    border-radius: 8px;
+}
 
-        input, select, button {
-            box-sizing: border-box;
-            padding: 10px;
-            font-size: 16px;
-            border: 1px solid #cbd2d9;
-            border-radius: 5px;
-        }
+input, select, button {
+    padding: 10px;
+    font-size: 16px;
+    margin-right: 8px;
+}
 
-        input {
-            min-width: 220px;
-        }
+button {
+    color: white;
+    background-color: #243b53;
+    border: none;
+    border-radius: 5px;
+}
 
-        button {
-            color: white;
-            background-color: #243b53;
-            border: none;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background-color: #c9364f;
-        }
-
-        .item-card {
-            background-color: white;
-            padding: 18px 22px;
-            margin: 14px 0;
-            border-radius: 8px;
-            border: 1px solid #e1e6eb;
-        }
-
-        .item-card h3 {
-            margin-top: 0;
-        }
+.item-card {
+    background-color: white;
+    padding: 18px 22px;
+    margin: 14px 0;
+    border-radius: 8px;
+}
 
         @media (max-width: 600px) {
             body {
@@ -120,7 +101,7 @@
     </style>
 </head>
 <body>
-    <!-- Navigation Bar -->
+    
 <nav>
     <a href="lost n found.html" class="logo">
         <img src="Image%20and%20Videos/Logo%20Back2U%20MMU_%20Hilang%20%26%20Ditemui.png"
